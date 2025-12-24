@@ -16,4 +16,4 @@ I have completed AI & Machine Learning internships where I worked on real-world 
 - AI experiments and practice work
 - Internship & learning projects
 
-I am continuously improving my skills and open to freelance, internship, and entry-level opportunities.
+I am continuously improving my skills and open to freelance, internship, full time and entry-level opportunities.
