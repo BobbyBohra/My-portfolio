@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bobby Bohra | AI & ML Engineer</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+
+    body {
+      color: #e5e7eb;
+      overflow-x: hidden;
+      position: relative;
+      transition: background-image 1s ease-in-out;
+    }
+
+    body::before {
+      content:"";
+      position: fixed;
+      inset:0;
+      background: radial-gradient(circle at 20% 20%, #0ea5e933, transparent 40%), 
+                  radial-gradient(circle at 80% 30%, #a855f733, transparent 40%);
+      z-index: -1;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    header h1 span { color: #38bdf8; }
+    nav a { margin-left:25px; text-decoration:none; color:#e5e7eb; font-size:14px; transition:0.3s; }
+    nav a:hover, nav a.active { color:#38bdf8; }
+
+    /* Hero */
+    .hero{
+      display:grid; 
+      grid-template-columns:1.2fr 1fr; 
+      align-items:center; 
+      gap:40px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 20px;
+      padding: 60px;
+      margin-top: 80px;
+    }
+    .hero h1 { font-size:48px; margin-bottom:10px; }
+    .hero h2 { font-size:40px; margin-bottom:10px; }
+    .gradient { background: linear-gradient(90deg,#38bdf8,#a855f7); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero p { margin-top:15px; color:#cbd5f5; font-size:16px; line-height:1.6; }
+    .buttons a { display:inline-block; margin-top:30px; margin-right:15px; padding:12px 26px; border-radius:30px; text-decoration:none; font-size:14px; transition:0.3s; }
+    .btn-primary { background:#38bdf8; color:#000; font-weight:600; }
+    .btn-outline { border:1px solid #38bdf8; color:#38bdf8; }
+    .btn-outline:hover{ background:#38bdf8; color:#000; }
+
+    /* Profile Image */
+    .profile-img{width:260px;height:260px;border-radius:50%;padding:6px;background:linear-gradient(135deg,#38bdf8,#a855f7);box-shadow:0 0 40px rgba(56,189,248,0.5);margin-bottom:20px}
+    .profile-img img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#000; animation:float 3s ease-in-out infinite;}
+    @keyframes float{0%{transform:translateY(0);}50%{transform:translateY(-12px);}100%{transform:translateY(0);}}
+
+    /* Modern Myself Card */
+    .myself-card {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 40px 30px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 20px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      text-align: center;
+    }
+    .myself-card::before {
+      content: "";
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      z-index: -1;
+      background: linear-gradient(135deg,#38bdf8,#a855f7);
+      border-radius: 22px;
+    }
+    .myself-card h2 {
+      font-size:36px;
+      margin-bottom:20px;
+      color:#38bdf8;
+    }
+    .myself-card p {
+      font-size:16px;
+      line-height:1.6;
+      color:#cbd5f5;
+      margin-bottom:30px;
+    }
+    .myself-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 0 40px rgba(56,189,248,0.5);
+    }
+
+    /* Grid Cards */
+    .grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:25px; margin-top:40px; }
+    .card { background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); padding:25px; border-radius:20px; transition:0.4s; text-align:center; }
+    .card:hover { transform: translateY(-10px) scale(1.04) rotateX(6deg); box-shadow:0 0 40px rgba(56,189,248,0.35); }
+    .card i{ font-size:28px; color:#facc15; } /* Icon color yellow for visibility */
+    .card h3,h4{ margin-top:15px; }
+    .card p{ font-size:14px; color:#cbd5f5; margin-top:10px; }
+    .card a{ color:#38bdf8; text-decoration:none; font-size:14px; }
+    .card a:hover{ text-decoration:underline; color:#fbbf24; }
+
+    /* Sub-skills (accordion) */
+    .sub-skills {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s ease;
+      padding: 0 10px;
+      text-align: left;
+      font-size: 14px;
+      color: #a5b4fc;
+    }
+    .skill-card.active .sub-skills {
+      max-height: 500px;
+      padding: 10px;
+    }
+    .skill-card:hover {
+      cursor: pointer;
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 0 30px rgba(56,189,248,0.5);
+    }
+
+    /* Footer */
+    footer{ text-align:center; padding:30px; border-top:1px solid rgba(255,255,255,0.08); color:#9ca3af; }
+
+    /* Responsive */
+    @media(max-width:900px){ 
+      .hero{ grid-template-columns:1fr; text-align:center;} 
+      .hero h1{ font-size:36px;} 
+      .hero h2{ font-size:28px;} 
+      .myself-card { padding:30px 20px; }
+      .myself-card h2 { font-size:28px; }
+      .myself-card p { font-size:15px; }
+    }
+
+    /* Particles */
+    #particles-js{position:fixed;inset:0;z-index:-2}
+  </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<header>
+  <h1><span>Bobby</span> Bohra</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#myself">Myself</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- Hero / Introduction -->
+<section class="hero" id="home" data-aos="fade-up">
+  <div class="profile-img" data-aos="zoom-in">
+    <img src="image/photo.jpg" alt="Bobby Bohra">
+  </div>
+  <div>
+    <h1> <span class="gradient">Bobby Bohra</span></h1>
+    <h2 id="typing" class="gradient">AI / ML Engineer</h2>
+    <p>
+      Passionate Machine Learning & Deep Learning Engineer with hands-on experience 
+      in building real-world AI systems, analytics solutions, and production-ready applications. 
+      Skilled in Python, TensorFlow, Keras, OpenCV, and Data Analytics. 
+      I love turning complex problems into intelligent, scalable solutions.
+    </p>
+    <div class="buttons">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="Bobby_AI_ML.pdf" class="btn-outline" target="_blank">Download Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- About Myself Section -->
+<section id="myself" data-aos="fade-up">
+  <div class="myself-card">
+    <h2>About Myself</h2>
+    <p>
+      Hello! I'm <b>Bobby Bohra</b>, an AI & ML Engineer passionate about building intelligent and scalable systems. 
+      I have hands-on experience with Python, TensorFlow, Keras, OpenCV, and Data Analytics. 
+      I love solving real-world problems using Machine Learning and Deep Learning technologies. 
+      You can download my resume below to know more about my experience and projects.
+    </p>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <h2 data-aos="fade-right">Core Skills</h2>
+  <div class="grid">
+    <div class="card skill-card floating" data-aos="zoom-in">
+      <i class="fas fa-brain"></i>
+      <h3>Machine Learning</h3>
+      <p>Regression, Classification, XGBoost, Random Forest</p>
+      <div class="sub-skills">
+        <ul>
+          <li>Linear & Logistic Regression</li>
+          <li>Decision Trees & Random Forest</li>
+          <li>XGBoost, LightGBM</li>
+          <li>Feature Engineering</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card skill-card floating" data-aos="zoom-in">
+      <i class="fas fa-robot"></i>
+      <h3>Deep Learning</h3>
+      <p>CNN, Transfer Learning, TensorFlow, Keras</p>
+      <div class="sub-skills">
+        <ul>
+          <li>Convolutional Neural Networks</li>
+          <li>Transfer Learning (MobileNet, ResNet)</li>
+          <li>TensorFlow & Keras</li>
+          <li>Model Optimization & Deployment</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card skill-card floating" data-aos="zoom-in">
+      <i class="fas fa-eye"></i>
+      <h3>Computer Vision</h3>
+      <p>OpenCV, Image & Gesture Recognition</p>
+      <div class="sub-skills">
+        <ul>
+          <li>OpenCV for Image Processing</li>
+          <li>Gesture Recognition</li>
+          <li>Object Detection & Tracking</li>
+          <li>Image Augmentation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card skill-card floating" data-aos="zoom-in">
+      <i class="fas fa-database"></i>
+      <h3>Data Analytics</h3>
+      <p>Pandas, NumPy, EDA, Power BI</p>
+      <div class="sub-skills">
+        <ul>
+          <li>Exploratory Data Analysis</li>
+          <li>Pandas & NumPy</li>
+          <li>Data Visualization (Matplotlib, Seaborn)</li>
+          <li>Power BI Dashboards</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <h2 data-aos="fade-right">Projects</h2>
+  <div class="grid">
+    <div class="card project" data-aos="fade-up">
+      <h4>Fraud Detection System</h4>
+      <p>ML-based anomaly detection system to identify fraudulent banking transactions using feature engineering and model optimization.</p>
+      <p><b>Tech:</b> Python, Scikit-learn, Flask</p>
+      <a href="https://github.com/BobbyBohra" target="_blank">View Code</a>
+    </div>
+    <div class="card project" data-aos="fade-up">
+      <h4>Animal Image Classification</h4>
+      <p>CNN & MobileNetV2 based image classification system for 15 animal categories with high accuracy.</p>
+      <p><b>Tech:</b> TensorFlow, Keras, CNN</p>
+      <a href="https://github.com/BobbyBohra" target="_blank">View Code</a>
+    </div>
+    <div class="card project" data-aos="fade-up">
+      <h4>ASL Detection System</h4>
+      <p>Deep Learning model to recognize 29 American Sign Language gestures using image-based CNN architecture.</p>
+      <p><b>Tech:</b> Python, TensorFlow, OpenCV</p>
+      <a href="https://github.com/BobbyBohra" target="_blank">View Code</a>
+    </div>
+    <div class="card project" data-aos="fade-up">
+      <h4>Network Speed Prediction</h4>
+      <p>End-to-end ML project to predict network performance and visualize insights using dashboards.</p>
+      <p><b>Tech:</b> Python, Pandas, Power BI</p>
+      <a href="https://github.com/BobbyBohra" target="_blank">View Code</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" data-aos="zoom-in">
+  <h2>Contact Me</h2>
+  <p>Email: bohrabobby028@gmail.com</p>
+  <p>
+    <a href="https://github.com/BobbyBohra" target="_blank">GitHub</a> | 
+    <a href="https://linkedin.com/in/bobby-bohra-010285259" target="_blank">LinkedIn</a>
+  </p>
+</section>
+
+<footer>© 2025 Bobby Bohra | AI & ML Engineer | Crafted with Passion</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  // Particles
+  particlesJS('particles-js',{
+    particles:{number:{value:80},color:{value:'#38bdf8'},shape:{type:'circle'},opacity:{value:0.4},size:{value:2},move:{enable:true,speed:1}},
+    interactivity:{events:{onhover:{enable:true,mode:'repulse'}}}
+  });
+  AOS.init({ duration:900, once:true });
+
+  // Typing Animation
+  const roles = ["AI / ML Engineer","Python Developer","Data Analytics Enthusiast"];
+  let i=0,j=0,el;
+  window.addEventListener('DOMContentLoaded',()=>{
+    el=document.getElementById('typing');
+    setInterval(()=>{
+      el.textContent = roles[i].slice(0,++j);
+      if(j===roles[i].length){ 
+        setTimeout(()=>{ j=0; i=(i+1)%roles.length; },1200);
+      }
+    },120);
+  });
+
+  // Background Slideshow
+  const bgImages = [
+    'image/photo1.jpg',
+    'image/photo2.jpg',
+    'image/ironman.jpg',
+  ];
+  let current = 0;
+  const changeBackground = () => {
+    document.body.style.backgroundImage = `url(${bgImages[current]})`;
+    current = (current + 1) % bgImages.length;
+  }
+  changeBackground();
+  setInterval(changeBackground, 5000); // Change every 5 seconds
+
+  // Skill card toggle
+  const skillCards = document.querySelectorAll('.skill-card');
+  skillCards.forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('active');
+    });
+  });
+</script>
+</body>
+</html>
